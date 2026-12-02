@@ -43,24 +43,30 @@ public class TaskListMapperImpl implements TaskListMapper {
                 taskList.getId(),
                 taskList.getTitle(),
                 taskList.getDescription(),
+
                 Optional.ofNullable(taskList.getTasks())
                         .map(List::size)
                         .orElse(0),
+
                 calculateTaskListProgress(taskList.getTasks()),
+
                 Optional.ofNullable(taskList.getTasks())
-                        .map(task -> task.stream().map(taskMapper::toDto).toList()).orElse(null)
-
-
+                        .map(tasks -> tasks.stream()
+                                .map(taskMapper::toDto)
+                                .toList())
+                        .orElse(null)
         );
     }
-    private Double calculateTaskListProgress(List<Task>tasks){
-       if(null == tasks){
-           return null;
 
-       }
+    private Double calculateTaskListProgress(List<Task> tasks) {
+        if (tasks == null || tasks.isEmpty()) {
+            return 0.0;
+        }
 
-     long closedTaskCount =  tasks.stream().filter(task -> TaskStatus.CLOSED ==task.getStatus().count);
+        long closedTaskCount = tasks.stream()
+                .filter(task -> TaskStatus.CLOSED == task.getStatus())
+                .count();
 
-        return (double)closedTaskCount/tasks.size();
+        return (double) closedTaskCount / tasks.size();
     }
 }

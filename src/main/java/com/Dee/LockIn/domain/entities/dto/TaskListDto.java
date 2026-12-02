@@ -9,6 +9,6 @@ public record TaskListDto(
         String description,
         Integer count,
         Double progress,
-        List<TaskListDto> tasks
+        List<TaskDto> tasks
 ) {
 }

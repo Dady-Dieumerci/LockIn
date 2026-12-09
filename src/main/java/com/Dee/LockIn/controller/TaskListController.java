@@ -1,11 +1,10 @@
 package com.Dee.LockIn.controller;
 
+import com.Dee.LockIn.domain.entities.TaskList;
 import com.Dee.LockIn.domain.entities.dto.TaskListDto;
 import com.Dee.LockIn.domain.entities.mappers.TaskListMapper;
 import com.Dee.LockIn.services.TaskListService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,5 +26,12 @@ public class TaskListController {
              .stream()
              .map(taskListMapper::toDto)
              .toList();
+    }
+    @PostMapping
+    public TaskListDto createTaskList(@RequestBody TaskListDto taskListDto){
+        TaskList createdTaskList = taskListService.createTaskList(
+                taskListMapper.fromDto(taskListDto)
+        );
+        return  taskListMapper.toDto(createdTaskList);
     }
 }

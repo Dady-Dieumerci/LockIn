@@ -1,6 +1,6 @@
 package com.Dee.LockIn.domain.entities.dto;
 
-public record errorResponse(
+public record ErrorResponse(
         int status,
         String message,
         String details

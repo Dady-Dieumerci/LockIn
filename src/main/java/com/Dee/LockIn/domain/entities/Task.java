@@ -1,3 +1,4 @@
+
 package com.Dee.LockIn.domain.entities;
 
 import jakarta.persistence.*;
@@ -7,7 +8,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 @Entity
-@Table(name="tasks")
+@Table(name = "tasks")
 public class Task {
 
     @Id
@@ -21,17 +22,19 @@ public class Task {
     @Column(name = "description")
     private String description;
 
-    @Column (name = "due_date")
+    @Column(name = "due_date")
     private LocalDateTime dueDate;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
     private TaskStatus status;
 
-    @Column(name = "priority", nullable = false )
+    @Enumerated(EnumType.STRING)
+    @Column(name = "priority", nullable = false)
     private TaskPriority priority;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="task_list_id")
+    @JoinColumn(name = "task_list_id")
     private TaskList taskList;
 
     @Column(name = "created", nullable = false)
@@ -40,19 +43,41 @@ public class Task {
     @Column(name = "updated", nullable = false)
     private LocalDateTime updated;
 
-    public Task() {
+    // Required by JPA
+    protected Task() {
     }
 
-    public Task(UUID id, String title, String description, LocalDateTime dueDate, TaskStatus status, TaskPriority priority, LocalDateTime created, LocalDateTime updated, TaskList taskList) {
+    // Main constructor
+    public Task(UUID id, String title, String description,
+                LocalDateTime dueDate, TaskStatus status,
+                TaskPriority priority, LocalDateTime created,
+                LocalDateTime updated, TaskList taskList) {
+
         this.id = id;
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.status = status;
         this.priority = priority;
-        this.taskList = taskList;
         this.created = created;
         this.updated = updated;
+        this.taskList = taskList;
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        LocalDateTime now = LocalDateTime.now();
+        if (created == null) {
+            created = now;
+        }
+        if (updated == null) {
+            updated = now;
+        }
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updated = LocalDateTime.now();
     }
 
     public UUID getId() {
@@ -131,12 +156,21 @@ public class Task {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Task task = (Task) o;
-        return Objects.equals(id, task.id) && Objects.equals(title, task.title) && Objects.equals(description, task.description) && Objects.equals(dueDate, task.dueDate) && status == task.status && priority == task.priority && Objects.equals(taskList, task.taskList) && Objects.equals(created, task.created) && Objects.equals(updated, task.updated);
+        return Objects.equals(id, task.id)
+                && Objects.equals(title, task.title)
+                && Objects.equals(description, task.description)
+                && Objects.equals(dueDate, task.dueDate)
+                && status == task.status
+                && priority == task.priority
+                && Objects.equals(taskList, task.taskList)
+                && Objects.equals(created, task.created)
+                && Objects.equals(updated, task.updated);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, title, description, dueDate, status, priority, taskList, created, updated);
+        return Objects.hash(id, title, description, dueDate,
+                status, priority, taskList, created, updated);
     }
 
     @Override
@@ -148,7 +182,6 @@ public class Task {
                 ", dueDate=" + dueDate +
                 ", status=" + status +
                 ", priority=" + priority +
-                ", taskList=" + taskList +
                 ", created=" + created +
                 ", updated=" + updated +
                 '}';

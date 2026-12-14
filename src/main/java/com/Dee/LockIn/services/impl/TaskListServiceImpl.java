@@ -6,10 +6,7 @@ import com.Dee.LockIn.services.TaskListService;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 public class TaskListServiceImpl implements TaskListService {
@@ -66,6 +63,11 @@ public class TaskListServiceImpl implements TaskListService {
     existingTaskList.setDescription(taskList.getDescription());
     existingTaskList.setUpdated(LocalDateTime.now());
     return taskListRepository.save(existingTaskList);
+    }
+
+    @Override
+    public void deleteTaskList(UUID taskListId) {
+        taskListRepository.deleteById(taskListId);
     }
 
 

@@ -54,5 +54,9 @@ public class TaskListController {
         return taskListMapper.toDto(updatedTaskList);
 
     }
+    @DeleteMapping(path = "/{task_list_id}")
+    void deleteTaskList(@PathVariable("task_list_id") UUID taskListId){
+     taskListService.deleteTaskList(taskListId);
+    }
 
 }

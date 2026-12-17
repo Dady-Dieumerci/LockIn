@@ -9,6 +9,7 @@ import com.Dee.LockIn.repositories.TaskListRepository;
 import com.Dee.LockIn.repositories.TaskRepository;
 import com.Dee.LockIn.services.TaskService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -106,7 +107,7 @@ public class TaskServiceImpl implements TaskService {
 
       return taskRepository.save(existingTask);
     }
-
+    @Transactional
     @Override
     public void deleteTask(UUID taskListId, UUID taskId) {
         taskRepository.deleteByTaskListIdAndId(taskListId, taskId);

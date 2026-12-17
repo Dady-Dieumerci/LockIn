@@ -3,6 +3,7 @@ package com.Dee.LockIn.services.impl;
 import com.Dee.LockIn.domain.entities.TaskList;
 import com.Dee.LockIn.repositories.TaskListRepository;
 import com.Dee.LockIn.services.TaskListService;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -21,6 +22,7 @@ public class TaskListServiceImpl implements TaskListService {
     public List<TaskList> listTaskList() {
         return taskListRepository.findAll();
     }
+
 
     @Override
     public TaskList createTaskList(TaskList taskList) {
@@ -47,6 +49,7 @@ public class TaskListServiceImpl implements TaskListService {
         return taskListRepository.findById(id);
     }
 
+    @Transactional
     @Override
     public TaskList updateTaskList(UUID taskListId, TaskList taskList) {
         if(null == taskList.getId()){
@@ -65,6 +68,7 @@ public class TaskListServiceImpl implements TaskListService {
     return taskListRepository.save(existingTaskList);
     }
 
+    @Transactional
     @Override
     public void deleteTaskList(UUID taskListId) {
         taskListRepository.deleteById(taskListId);

@@ -37,7 +37,7 @@ return taskMapper.toDto(createdTask);
 
     }
 
-    @GetMapping(path = "/{task_list}")
+    @GetMapping(path = "/{task_id}")
    public Optional <TaskDto> getTask(
            @PathVariable("task_list_id")UUID taskListId,
            @PathVariable("task_id")UUID taskId
@@ -45,4 +45,17 @@ return taskMapper.toDto(createdTask);
      return taskService.getTask(taskListId, taskId).map(taskMapper::toDto);
     }
 
+    @PutMapping(path = "/{task_id}")
+    public TaskDto updateTask(
+            @PathVariable("task_list_id")UUID taskListId,
+            @PathVariable("task_id")UUID taskId,
+            @RequestBody TaskDto taskDto
+    ){
+        Task updatedTask=taskService.updateTask(
+                taskListId,
+                taskId,
+                taskMapper.fromDto(taskDto)
+        );
+        return  taskMapper.toDto(updatedTask);
+    }
 }
